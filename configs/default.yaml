@@ -1,0 +1,28 @@
+# Vulcan-Crypt Configuration
+
+vulcan:
+  device_id: 0
+  batch_size: 1048576  # 1M candidates
+  threads_per_block: 256
+  log_level: info
+
+attack:
+  mode: dictionary
+  rules:
+    - lowercase
+    - capitalize
+    - append_digits
+    - leet
+  max_length: 8
+  charset: abcdefghijklmnopqrstuvwxyz0123456789
+
+monitor:
+  enabled: true
+  interval_ms: 1000
+  thermal_limit: 85
+  power_limit_w: 350
+
+output:
+  format: json
+  save_cracked: true
+  output_file: cracked.txt
