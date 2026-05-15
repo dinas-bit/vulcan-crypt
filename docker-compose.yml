@@ -1,0 +1,15 @@
+version: "3.8"
+services:
+  vulcan-crypt:
+    build: .
+    devices:
+      - /dev/kfd:/dev/kfd
+      - /dev/dri:/dev/dri
+    group_add:
+      - video
+      - render
+    volumes:
+      - ./wordlists:/app/wordlists
+      - ./sessions:/app/sessions
+    command: ["crack", "--hash", "md5", "--wordlist", "/app/wordlists/rockyou.txt", "--target", "/app/hashes.txt"]
+    restart: unless-stopped
